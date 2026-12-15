@@ -73,7 +73,7 @@ a{color:inherit}
 #progress{position:fixed;top:50px;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 0;will-change:transform;background:#1B8FB5;z-index:101}
 
 /* ---------- STAGE + SHEETS ---------- */
-.stage{perspective:1600px;padding:90px 16px 16vh;overflow-x:clip}
+.stage{padding:90px 16px 16vh;overflow-x:clip}
 #intro{overflow:hidden}
 .sheet{position:relative;max-width:1080px;margin:0 auto 14vh;background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,56px);
   box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 40px 90px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.25);
@@ -82,6 +82,11 @@ a{color:inherit}
 .sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent);opacity:0;transition:opacity .4s}
 .sheet.current::before{opacity:1}
 body.flat .sheet{transform:none!important;opacity:1!important}
+/* depth shading: the far edge of a tilted sheet darkens, like paper turning away from the light */
+.sheet>.shade{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;will-change:opacity;
+  background:linear-gradient(180deg,rgba(8,12,24,.55),rgba(8,12,24,.18) 30%,transparent 60%)}
+.sheet.out>.shade{background:linear-gradient(0deg,rgba(8,12,24,.5),rgba(8,12,24,.15) 30%,transparent 60%)}
+body.flat .sheet>.shade{opacity:0!important}
 .folio{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:26px}
 .folio b{color:var(--accent);font-weight:600}
 
@@ -133,7 +138,7 @@ p.para strong{font-weight:700;color:var(--ink)}
 .index li b{font:600 11px/1 var(--mono);font-style:normal;color:var(--accent);min-width:28px}
 .index a{text-decoration:none}
 .index a:hover{color:var(--accent)}
-.facts{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--ink);margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--ink);margin-top:30px}
 .facts div{padding:18px 18px;border-left:1px solid var(--rule)}
 .facts div:first-child{border-left:0}
 .facts b{display:block;font:900 46px/1 var(--display);color:var(--accent)}
@@ -148,12 +153,12 @@ p.para strong{font-weight:700;color:var(--ink)}
 .spot .t{padding:14px 22px 24px}
 .spot h4{font:900 30px/1.1 var(--display)}
 .spot p{font:600 18px/1.4 var(--serif);color:#8FD6EC;margin-top:4px}
-.winners{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px}
+.winners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}
 .win .ph{aspect-ratio:4/5}
-.win .team{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--ink)}
+.win .team{aspect-ratio:4/5;padding:10px;overflow:hidden;container-type:inline-size;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--ink)}
 .win .team small{font:600 11px/1 var(--mono);color:#8FD6EC;letter-spacing:.14em}
-.win .team strong{font:900 24px/1.1 var(--display);text-align:center;margin-top:4px}
-.win .kicker{margin-top:9px;font-size:10.5px}
+.win .team strong{font:800 clamp(14px,13cqi,24px)/1.1 var(--display);overflow-wrap:anywhere;text-align:center;margin-top:4px}
+.win .kicker{margin-top:9px;font-size:10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win h4{font:700 17px/1.25 var(--display);margin-top:4px}
 
 /* tech */
@@ -172,19 +177,19 @@ p.para strong{font-weight:700;color:var(--ink)}
 
 /* people */
 .people-hero{aspect-ratio:16/7.5;margin-bottom:10px}
-.celebs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.celebs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
 .celeb{display:flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:12px;transition:transform .3s,box-shadow .3s}
 .celeb:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
 .celeb .ph{width:64px;height:64px;border-radius:50%;flex:none}
 .celeb small{font:600 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
 .celeb h5{font:700 17px/1.2 var(--display);margin:2px 0}
 .celeb span{font:400 13px/1.3 var(--serif);color:var(--mute)}
-.hr3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.hr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
 .hr3>div+div{border-left:1px solid var(--rule);padding-left:26px}
 .hr3 .ph{aspect-ratio:9/5;margin-bottom:10px}
 
 /* marketing */
-.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
 .story .ph{aspect-ratio:3/2}
 .story .logos{aspect-ratio:3/2;border:1px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .story .logos img{height:48px}
@@ -220,8 +225,8 @@ p.para strong{font-weight:700;color:var(--ink)}
 
 @media (max-width:900px){
   .front-grid,.aw-grid,.tech,.cal{grid-template-columns:1fr} .tech-side{position:static}
-  .winners,.celebs{grid-template-columns:repeat(2,1fr)} .mk{grid-template-columns:repeat(2,1fr)} .hr3{grid-template-columns:1fr} .hr3>div+div{border-left:0;padding-left:0}
-  .facts{grid-template-columns:repeat(3,1fr)} .facts div:nth-child(4){border-left:0} .facts div:nth-child(n+4){border-top:1px solid var(--rule)}
+  .winners,.celebs{grid-template-columns:repeat(2,minmax(0,1fr))} .mk{grid-template-columns:repeat(2,minmax(0,1fr))} .hr3{grid-template-columns:1fr} .hr3>div+div{border-left:0;padding-left:0}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))} .facts div:nth-child(4){border-left:0} .facts div:nth-child(n+4){border-top:1px solid var(--rule)}
   .vars span{display:none} .top .ed{display:none}
 }
 @media (max-width:600px){
@@ -347,14 +352,14 @@ p.para strong{font-weight:700;color:var(--ink)}
         <div class="t"><h4>Sales Shark 2026</h4><p>Akhil Sharma</p></div>
       </div>
       <div class="winners">
-        <div class="win reveal"><div class="ph"><img src="assets/rajesh-devadiga.jpg" alt="Rajesh Devadiga"></div><div class="kicker">Hall of Fame</div><h4>Rajesh Devadiga</h4></div>
-        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/hemkarn-patil.jpg" alt="Hemkarn Patil"></div><div class="kicker">Pillar Award</div><h4>Hemkarn Patil</h4></div>
-        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/aswathy-pushpan.jpg" alt="Aswathy Pushpan"></div><div class="kicker">Customer Hero</div><h4>Aswathy Pushpan</h4></div>
-        <div class="win reveal" style="--d:.18s"><div class="team"><small>THE</small><strong>Warehouse<br>Team</strong></div><div class="kicker">Dream Team Award</div><h4>Warehouse Team</h4></div>
-        <div class="win reveal"><div class="ph"><img src="assets/rajesh-agarwal.jpg" alt="Rajesh Agarwal"></div><div class="kicker">Summit Award</div><h4>Rajesh Agarwal</h4></div>
-        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/sarthi-jawale.jpg" alt="Sarthi Jawale"></div><div class="kicker">Summit Award</div><h4>Sarthi Jawale</h4></div>
-        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/gopal-kawhale.jpg" alt="Gopal Kawhale"></div><div class="kicker">Summit Award</div><h4>Gopal Kawhale</h4></div>
-        <div class="win reveal" style="--d:.18s"><div class="ph"><img src="assets/gala-night.jpg" alt="Award winners on stage at the Gala Night"></div><div class="kicker">From the Gala Night</div><h4>Winners on stage</h4></div>
+        <div class="win reveal"><div class="ph"><img src="assets/rajesh-devadiga.jpg" alt="Rajesh Devadiga"></div><div class="kicker">Hall of Fame</div><h4>Rajesh<br>Devadiga</h4></div>
+        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/hemkarn-patil.jpg" alt="Hemkarn Patil"></div><div class="kicker">Pillar Award</div><h4>Hemkarn<br>Patil</h4></div>
+        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/aswathy-pushpan.jpg" alt="Aswathy Pushpan"></div><div class="kicker">Customer Hero</div><h4>Aswathy<br>Pushpan</h4></div>
+        <div class="win reveal" style="--d:.18s"><div class="team"><small>THE</small><strong>Warehouse<br>Team</strong></div><div class="kicker">Dream Team Award</div><h4>Warehouse<br>Team</h4></div>
+        <div class="win reveal"><div class="ph"><img src="assets/rajesh-agarwal.jpg" alt="Rajesh Agarwal"></div><div class="kicker">Summit Award</div><h4>Rajesh<br>Agarwal</h4></div>
+        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/sarthi-jawale.jpg" alt="Sarthi Jawale"></div><div class="kicker">Summit Award</div><h4>Sarthi<br>Jawale</h4></div>
+        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/gopal-kawhale.jpg" alt="Gopal Kawhale"></div><div class="kicker">Summit Award</div><h4>Gopal<br>Kawhale</h4></div>
+        <div class="win reveal" style="--d:.18s"><div class="ph"><img src="assets/gala-night.jpg" alt="Award winners on stage at the Gala Night"></div><div class="kicker">Gala Night</div><h4>Winners<br>on Stage</h4></div>
       </div>
     </div>
   </article>
@@ -472,6 +477,13 @@ p.para strong{font-weight:700;color:var(--ink)}
   // so the tilt can't feed back into its own measurement and jitter.
   var lay=[],vh=innerHeight,running=false,last=0;
   var st=sheets.map(function(){return {i:1,o:0,ti:1,to:0}});   // smoothed + target tIn/tOut per sheet
+  var shades=sheets.map(function(s){var d=document.createElement('div');d.className='shade';d.setAttribute('aria-hidden','true');s.appendChild(d);return d});
+  // cursor position (-1..1), eased; desktop mice only
+  var mx=0,my=0,tmx=0,tmy=0;
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;kick()},{passive:true});
+    document.addEventListener('mouseleave',function(){tmx=0;tmy=0;kick()});
+  }
   function measure(){vh=innerHeight;var y=scrollY;
     lay=sheets.map(function(s){var t=s.style.transform;s.style.transform='none';var r=s.getBoundingClientRect();s.style.transform=t;return {top:r.top+y,h:r.height}})}
   function targets(){
@@ -496,12 +508,19 @@ p.para strong{font-weight:700;color:var(--ink)}
       S.i+=(S.ti-S.i)*k;S.o+=(S.to-S.o)*k;
       if(Math.abs(S.ti-S.i)<.0005)S.i=S.ti;else moving=true;
       if(Math.abs(S.to-S.o)<.0005)S.o=S.to;else moving=true;
-      var a=ease(S.i),b=ease(S.o);
-      var rx=a*30-b*12,z=-a*240-b*160,y=a*60,sc=1-b*.04;
-      s.style.transformOrigin=b>a?'50% 100%':'50% 0';
-      s.style.transform='translate3d(0,'+y.toFixed(2)+'px,'+z.toFixed(2)+'px) rotateX('+rx.toFixed(3)+'deg) scale('+sc.toFixed(4)+')';
-      s.style.opacity=(1-a*.3-b*.35).toFixed(3);
+      var a=ease(S.i),b=ease(S.o),dir=n%2?1:-1;         // alternate sheets swing in from opposite sides
+      // scroll-driven: tilt back hard on the way in, fold forward and sink on the way out
+      var rx=a*48-b*22, ry=dir*(a*12-b*7), rz=dir*(a*3-b*1.5);
+      var z=-a*340-b*260, y=a*90, sc=1-b*.07;
+      // cursor tilt, strongest on the sheet you're reading
+      var settle=(1-a)*(1-b);rx+=-my*4*settle;ry+=mx*5*settle;
+      var out=b>a;s.style.transformOrigin=out?'50% 100%':'50% 0';s.classList.toggle('out',out);
+      s.style.transform='perspective(1200px) translate3d(0,'+y.toFixed(2)+'px,'+z.toFixed(2)+'px) rotateX('+rx.toFixed(3)+'deg) rotateY('+ry.toFixed(3)+'deg) rotateZ('+rz.toFixed(3)+'deg) scale('+sc.toFixed(4)+')';
+      s.style.opacity=(1-a*.3-b*.4).toFixed(3);
+      shades[n].style.opacity=(Math.max(a,b)*.9).toFixed(3);
     });
+    // ease the cursor tilt
+    mx+=(tmx-mx)*k;my+=(tmy-my)*k;if(Math.abs(tmx-mx)>.001||Math.abs(tmy-my)>.001)moving=true;
     return moving;
   }
   function loop(){var m=paint(false);if(m)requestAnimationFrame(loop);else{running=false;last=0}}
