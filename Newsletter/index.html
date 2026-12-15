@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winways Monthly · November 2026</title>
+<meta name="description" content="The monthly edition of Winways — news from Tech, People and Marketing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EBDF; --paper-2:#E6DECF; --ink:#141B2E; --body:#2C3346; --mute:#5E6272;
+  --accent:#1B8FB5; --accent-2:#2C4C8F; --rule:rgba(20,27,46,.28);
+  --bg:#1A2236; --grid:rgba(143,214,236,.07);
+  --mono:"Montserrat",system-ui,sans-serif; --serif:"Montserrat",system-ui,sans-serif;
+  --display:"Montserrat",system-ui,sans-serif; --caps:"Montserrat",system-ui,sans-serif;
+  --news:grayscale(1) contrast(1.18) brightness(1.03) sepia(.08);
+}
+body[data-variant="ink"]{--paper:#1C2233;--paper-2:#252C40;--ink:#F1EBDF;--body:#D5D0C4;--mute:#9AA0B2;--rule:rgba(241,235,223,.25);--accent:#8FD6EC}
+body[data-variant="aged"]{--paper:#E9DCC0;--paper-2:#DCCBA8;--ink:#2B2117;--body:#3E3326;--mute:#6E6050;--rule:rgba(43,33,23,.3);--accent:#2C4C8F;--news:grayscale(1) sepia(.55) contrast(1.1)}
+body[data-variant="ink"] .mast img,body[data-variant="ink"] .colophon img,body[data-variant="ink"] .tech-side>img{background:#F1EBDF;padding:10px 18px;box-sizing:content-box}
+img[src*="catalyst-logo"],img[src*="pocket-logo"]{filter:var(--news)}
+img[src*="winways-logo"]{filter:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .9s ease}
+/* grid lives on its own fixed GPU layer, so scrolling never repaints it */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.06),transparent 60%);
+  background-size:56px 56px,56px 56px,100% 100%}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.kicker{font:600 11.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.caps{font-family:var(--caps);letter-spacing:.06em}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 35%,#24304d,#0E1322 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#EDE6D8;cursor:pointer;transition:opacity .8s ease,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}
+.paper3d{perspective:1400px;width:min(720px,90vw);margin-bottom:34px}
+.mini{background:#EFE8DA;color:#141B2E;padding:22px 26px 30px;transform:rotateX(26deg) rotateZ(-2deg);transform-origin:center bottom;box-shadow:0 50px 80px rgba(0,0,0,.55);border-radius:2px 2px 12px 40px;animation:float 5s ease-in-out infinite;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#intro.opening .mini{transform:rotateX(0) rotateZ(0) scale(1.6) translateY(-40px)}
+@keyframes float{50%{transform:rotateX(22deg) rotateZ(-1deg) translateY(-8px)}}
+.mini .ml{display:flex;justify-content:center;border-top:3px double #141B2E;border-bottom:1px solid #141B2E;padding:10px 0}
+.mini .ml img{height:clamp(30px,6vw,52px)}
+.mini .meta{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.1em;padding:8px 0;border-bottom:2px solid var(--accent)}
+.mini .cols{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:16px;margin-top:14px}
+.mini h3{font:900 clamp(16px,2.6vw,24px)/1.15 var(--display)}
+.mini .ln{height:5px;background:rgba(20,27,46,.18);margin-top:7px;border-radius:2px}
+.mini .ph{aspect-ratio:1;background:#cfc6b4 center/cover;filter:var(--news)}
+.mini .ix{font:600 9px/1.6 var(--mono);color:var(--accent);letter-spacing:.06em}
+.mini .ix span{display:block;color:#141B2E;font-weight:400}
+#intro .del{font:500 11px/1 var(--mono);letter-spacing:.3em;color:#8FD6EC;margin-bottom:18px}
+#intro p{font:400 clamp(16px,2vw,20px)/1.7 var(--serif);text-align:center;max-width:620px}
+#intro button{margin-top:26px;font:600 13px/1 var(--mono);letter-spacing:.14em;background:#EFE8DA;color:#141B2E;border:0;padding:16px 34px;cursor:pointer;transition:transform .2s,background .2s}
+#intro button:hover{transform:translateY(-2px);background:#fff}
+#intro small{display:block;margin-top:14px;font:500 10px/1 var(--mono);letter-spacing:.14em;color:#6F7894}
+
+/* ---------- TOP NAV ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(241,235,223,.96);border-bottom:2px solid #141B2E;color:#141B2E}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;height:50px;padding:0 20px}
+.top .ed{font:600 12px/1 var(--mono);letter-spacing:.1em;color:#1B8FB5;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1;min-width:0;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:8px 10px;white-space:nowrap;transition:color .2s}
+.top nav a.active{color:#1B8FB5}
+.top nav a:hover{color:#1B8FB5}
+.vars{display:flex;gap:6px;align-items:center}
+.vars span{font:500 10px/1 var(--mono);letter-spacing:.12em;color:#8C8F9C;margin-right:2px}
+.vars button{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #141B2E;background:transparent;color:#141B2E;padding:6px 8px;cursor:pointer}
+.vars button[aria-pressed="true"]{background:#141B2E;color:#fff}
+#progress{position:fixed;top:50px;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 0;will-change:transform;background:#1B8FB5;z-index:101}
+
+/* ---------- STAGE + SHEETS ---------- */
+.stage{perspective:1600px;padding:90px 16px 16vh;overflow-x:clip}
+#intro{overflow:hidden}
+.sheet{position:relative;max-width:1080px;margin:0 auto 14vh;background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,56px);
+  box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 40px 90px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.25);
+  transform-origin:50% 0;will-change:transform,opacity;backface-visibility:hidden;transition:background .5s,color .5s;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 4px)}
+.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent);opacity:0;transition:opacity .4s}
+.sheet.current::before{opacity:1}
+body.flat .sheet{transform:none!important;opacity:1!important}
+.folio{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:26px}
+.folio b{color:var(--accent);font-weight:600}
+
+/* section heads inside sheets */
+.shead{border-top:4px double var(--ink);padding-top:14px;margin-bottom:26px}
+.shead .kicker{display:block;margin-bottom:10px}
+.shead h2{font:900 clamp(40px,6.4vw,78px)/.98 var(--display);letter-spacing:-.015em}
+.shead h2 em{font-style:normal;color:var(--accent)}
+.shead .rule{height:2px;background:var(--accent);margin-top:18px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shead.in .rule{transform:scaleX(1)}
+.deck{font:italic 400 clamp(17px,1.9vw,21px)/1.55 var(--serif);color:var(--body)}
+p.para{font:400 16px/1.7 var(--serif);color:var(--body)}
+p.para strong{font-weight:700;color:var(--ink)}
+.drop::first-letter{float:left;font:900 74px/.8 var(--display);color:var(--ink);padding:8px 10px 0 0}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cols2>div{padding-right:26px}
+.cols2>div+div{padding:0 0 0 26px;border-left:1px solid var(--rule)}
+.stack>*+*{margin-top:14px}
+.pull{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2);padding:22px 26px;margin:28px 0}
+.pull q{font:italic 900 clamp(20px,2.6vw,30px)/1.3 var(--display);quotes:"“" "”"}
+.pull cite{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-style:normal}
+.box{border:1.5px solid var(--ink);padding:16px 18px}
+.box.dark{background:var(--ink);color:var(--paper)}
+.box.dark .kicker{color:#8FD6EC}
+.box.dark p{color:var(--paper);opacity:.88}
+
+/* photos */
+.ph{border:1px solid var(--ink);overflow:hidden;background:var(--paper-2);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;filter:var(--news);transition:filter .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{filter:none;transform:scale(1.04)}
+.cap{font:italic 400 13px/1.45 var(--serif);color:var(--mute);margin-top:8px}
+
+/* front */
+.mast{text-align:center;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 16px}
+.mast img{width:min(420px,72vw);margin:0 auto}
+.mast .tag{font:600 11.5px/1 var(--mono);letter-spacing:.3em;margin-top:14px;text-transform:uppercase}
+.dateline{display:flex;justify-content:space-between;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 0;border-bottom:3px solid var(--accent)}
+.front-head{font:900 clamp(44px,7.4vw,92px)/.98 var(--display);letter-spacing:-.02em;margin:34px 0 18px}
+.front-head span{display:block;color:var(--accent)}
+.ticker{background:var(--ink);overflow:hidden;height:44px;display:flex;align-items:center;margin:26px 0}
+.track{display:flex;gap:44px;white-space:nowrap;animation:marquee 42s linear infinite;padding-left:44px}
+.ticker:hover .track{animation-play-state:paused}
+.track span{font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper)}
+.track b{font-weight:500;color:#8FD6EC;margin-left:10px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.front-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:34px}
+.index{list-style:none;border-top:1px solid var(--accent)}
+.index li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font:italic 400 17px/1.3 var(--serif)}
+.index li b{font:600 11px/1 var(--mono);font-style:normal;color:var(--accent);min-width:28px}
+.index a{text-decoration:none}
+.index a:hover{color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--ink);margin-top:30px}
+.facts div{padding:18px 18px;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:900 46px/1 var(--display);color:var(--accent)}
+.facts span{font:400 14.5px/1.3 var(--serif);display:block;margin-top:6px}
+
+/* awards */
+.aw-grid{display:grid;grid-template-columns:330px 1fr;gap:24px}
+.spot{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+.spot .k{padding:18px 22px 0;color:#8FD6EC}
+.spot img{height:300px;width:100%;object-fit:contain;object-position:bottom;filter:var(--news);transition:filter .6s}
+.spot:hover img{filter:none}
+.spot .t{padding:14px 22px 24px}
+.spot h4{font:900 30px/1.1 var(--display)}
+.spot p{font:600 18px/1.4 var(--serif);color:#8FD6EC;margin-top:4px}
+.winners{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px}
+.win .ph{aspect-ratio:4/5}
+.win .team{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--ink)}
+.win .team small{font:600 11px/1 var(--mono);color:#8FD6EC;letter-spacing:.14em}
+.win .team strong{font:900 24px/1.1 var(--display);text-align:center;margin-top:4px}
+.win .kicker{margin-top:9px;font-size:10.5px}
+.win h4{font:700 17px/1.25 var(--display);margin-top:4px}
+
+/* tech */
+.tech{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.tech-side{position:sticky;top:90px}
+.tech-side img{height:64px}
+.tech-side h3{font:900 32px/1.12 var(--display);margin:14px 0}
+.list{list-style:none;border-bottom:1px solid var(--ink)}
+.list li{display:flex;gap:20px;padding:18px 0;border-top:1px solid var(--rule)}
+.list li:first-child{border-top:1px solid var(--ink)}
+.list .n{font:900 30px/1 var(--display);color:var(--accent);min-width:42px}
+.list h4{font:700 20px/1.3 var(--display)}
+.list p{font:400 15.5px/1.6 var(--serif);color:var(--body);margin-top:5px}
+.secure{display:flex;gap:18px;align-items:center;border:1.5px solid var(--ink);padding:18px 22px;margin-top:24px}
+.secure p{font:600 17px/1.45 var(--serif)}
+
+/* people */
+.people-hero{aspect-ratio:16/7.5;margin-bottom:10px}
+.celebs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.celeb{display:flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:12px;transition:transform .3s,box-shadow .3s}
+.celeb:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
+.celeb .ph{width:64px;height:64px;border-radius:50%;flex:none}
+.celeb small{font:600 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.celeb h5{font:700 17px/1.2 var(--display);margin:2px 0}
+.celeb span{font:400 13px/1.3 var(--serif);color:var(--mute)}
+.hr3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.hr3>div+div{border-left:1px solid var(--rule);padding-left:26px}
+.hr3 .ph{aspect-ratio:9/5;margin-bottom:10px}
+
+/* marketing */
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px}
+.story .ph{aspect-ratio:3/2}
+.story .logos{aspect-ratio:3/2;border:1px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.story .logos img{height:48px}
+.story .kicker{margin-top:10px}
+.story h4{font:700 20px/1.25 var(--display);margin-top:5px}
+.story p{font:400 14.5px/1.6 var(--serif);color:var(--body);margin-top:5px}
+
+/* calendar / classifieds */
+.cal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.cal .ph{min-height:260px}
+.event{border:1.5px solid var(--ink);padding:20px;display:flex;flex-direction:column}
+.event .d{font:900 88px/1 var(--display);margin:6px 0 8px}
+.event h4{font:700 21px/1.25 var(--display)}
+.event small{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--mute);margin-top:auto;padding-top:14px}
+.colophon{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:4px double var(--ink);margin-top:40px;padding-top:18px}
+.colophon img{height:38px}
+.colophon em{font:italic 900 24px/1 var(--display);color:var(--accent)}
+.colophon small{font:500 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+
+/* HUD */
+.hud{position:fixed;left:16px;bottom:16px;z-index:90;background:#141B2E;color:#EDE6D8;padding:12px 14px;border-top:3px solid #1B8FB5;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.hud .l1{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hud .l1 b{color:#8FD6EC;font-weight:600}
+.hud .row{display:flex;gap:8px;margin-top:10px}
+.hud button{font:500 11px/1 var(--mono);letter-spacing:.06em;background:transparent;color:#EDE6D8;border:1px solid rgba(237,230,216,.4);padding:7px 10px;cursor:pointer}
+.hud button[aria-pressed="true"]{background:#EDE6D8;color:#141B2E}
+.totop{position:fixed;right:16px;bottom:16px;z-index:90;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#F1EBDF;color:#141B2E;border:1px solid #141B2E;padding:10px 12px;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .front-grid,.aw-grid,.tech,.cal{grid-template-columns:1fr} .tech-side{position:static}
+  .winners,.celebs{grid-template-columns:repeat(2,1fr)} .mk{grid-template-columns:repeat(2,1fr)} .hr3{grid-template-columns:1fr} .hr3>div+div{border-left:0;padding-left:0}
+  .facts{grid-template-columns:repeat(3,1fr)} .facts div:nth-child(4){border-left:0} .facts div:nth-child(n+4){border-top:1px solid var(--rule)}
+  .vars span{display:none} .top .ed{display:none}
+}
+@media (max-width:600px){
+  .cols2{grid-template-columns:1fr} .cols2>div{padding:0} .cols2>div+div{border-left:0;padding:14px 0 0;border-top:1px solid var(--rule);margin-top:14px}
+  .mk,.celebs{grid-template-columns:1fr} .facts{grid-template-columns:1fr 1fr} .facts div{border-left:0!important;border-top:1px solid var(--rule)} .facts div:first-child{border-top:0}
+  .mini .cols{grid-template-columns:1fr 1.4fr} .mini .cols>div:last-child{display:none}
+  .dateline span:nth-child(2){display:none} .hud{left:8px;bottom:8px;padding:10px} .totop{right:8px;bottom:8px}
+  .vars button{padding:5px 5px;font-size:9px;letter-spacing:.04em} .top .in{gap:8px;padding:0 10px} .top nav{justify-content:flex-start}
+}
+@media (max-width:900px){ .top nav{justify-content:flex-start} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto} .track,.mini{animation:none} .reveal{opacity:1;transform:none;transition:none} .sheet{transform:none!important}
+  .shead .rule{transform:scaleX(1);transition:none}
+}
+</style>
+</head>
+<body class="locked" data-variant="newsprint">
+
+<!-- INTRO -->
+<div id="intro" role="dialog" aria-label="Welcome to the Winways Monthly">
+  <div class="paper3d" aria-hidden="true">
+    <div class="mini">
+      <div class="ml"><img src="assets/winways-logo.png" alt=""></div>
+      <div class="meta"><span>VOL. 1 · NO. 11</span><span>NOVEMBER EDITION</span><span>DEC 2026</span></div>
+      <div class="cols">
+        <div class="ix">TODAY’S INDEX<span>p.2 Award Winners</span><span>p.3 Tech Desk</span><span>p.4 People</span><span>p.5 Marketing Desk</span><span>p.6 Calendar</span></div>
+        <div><h3>New Tools. New Faces. Everyone Wins.</h3><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div></div>
+        <div><div class="ph" style="background-image:url(assets/team-outing.jpg)"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+  <button id="open" type="button">OPEN IT →</button>
+  <small><span style="border:1px solid #6F7894;padding:2px 5px">ESC</span> OR CLICK ANYWHERE TO ENTER</small>
+</div>
+
+<!-- TOP NAV -->
+<header class="top">
+  <div class="in">
+    <span class="ed">★ NOVEMBER EDITION</span>
+    <nav aria-label="Sections">
+      <a href="#p1">Front Page</a><a href="#p2">Awards</a><a href="#p3">Tech</a><a href="#p4">People</a><a href="#p5">Marketing</a><a href="#p6">Calendar</a>
+    </nav>
+  </div>
+</header>
+<div id="progress" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+
+  <!-- P.1 FRONT PAGE -->
+  <article class="sheet" id="p1" data-name="Front Page" data-bg="#1A2236">
+    <div class="mast">
+      <img src="assets/winways-logo.png" alt="Winways — everyone wins">
+      <div class="tag">◆ Tech · People · Marketing ◆</div>
+    </div>
+    <div class="dateline"><span>Vol. 1 · No. 11</span><span>The November Edition</span><span>December 2026</span></div>
+
+    <h1 class="front-head reveal">New Tools. New Faces.<span>Everyone Wins.</span></h1>
+    <p class="deck reveal" style="--d:.1s">Pocket gets five upgrades, Catalyst gets eight, and seven colleagues take home awards — here’s everything that happened at Winways in November.</p>
+
+    <div class="ticker" aria-label="Headlines"><div class="track" id="track">
+      <span>Pocket<b>▲ 5 upgrades</b></span><span>Catalyst<b>▲ 8 enhancements</b></span><span>Email 2FA<b>● Now live</b></span>
+      <span>Awards<b>★ 7 winners</b></span><span>Sales Shark 2026<b>★ Akhil Sharma</b></span><span>Celebrations<b>♦ 4 this month</b></span>
+      <span>Marketing<b>▲ 6 highlights</b></span><span>Secret Santa<b>◆ 24 Dec</b></span>
+    </div></div>
+
+    <div class="front-grid">
+      <div>
+        <div class="kicker">Tech Desk · Top story</div>
+        <h2 style="font:900 clamp(28px,3.4vw,40px)/1.1 var(--display);margin:10px 0 16px">Pocket by Winways Gets Five Big Upgrades</h2>
+        <div class="ph reveal" style="aspect-ratio:16/9"><img src="assets/pocket-dashboard.jpg" alt="Pocket by Winways dashboard" style="object-position:left top;width:135%;max-width:none"></div>
+        <p class="cap">Pocket’s new dashboard: claims, approvals and status at a glance.</p>
+        <div class="cols2" style="margin-top:18px">
+          <div class="stack">
+            <p class="para drop">Our upgraded expense portal is now live with five major additions that make claiming simpler for everyone.</p>
+            <p class="para"><strong>Draft Facility.</strong> Save incomplete expense entries as drafts and submit them later.</p>
+          </div>
+          <div class="stack">
+            <p class="para"><strong>Petty Cash Management.</strong> Dedicated tracking for day-to-day petty cash transactions.</p>
+            <p class="para"><strong>Multi-User Expenses.</strong> Tag multiple employees to a single shared expense entry.</p>
+            <p class="para"><strong>Employee-Wise Cost Report</strong> and <strong>Expanded Categories</strong> round out the release.</p>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="kicker" style="margin-bottom:8px">Today’s Index</div>
+        <ol class="index">
+          <li><b>p.2</b><a href="#p2">Award Winners: Seven &amp; a Shark</a></li>
+          <li><b>p.3</b><a href="#p3">Tech Desk: Catalyst Grows Up</a></li>
+          <li><b>p.4</b><a href="#p4">People: A High in Igatpuri</a></li>
+          <li><b>p.5</b><a href="#p5">Marketing Desk: Six Things Shipped</a></li>
+          <li><b>p.6</b><a href="#p6">Calendar: Secret Santa &amp; More</a></li>
+        </ol>
+        <div class="box" style="margin-top:22px">
+          <div class="kicker">Editor’s Note</div>
+          <p class="para" style="font-style:italic;margin-top:8px">Welcome to the November edition. Inside: new tools from Tech, this year’s award winners, celebrations from our people and the stories Marketing told this month.</p>
+        </div>
+        <div class="box dark" style="margin-top:16px">
+          <div class="kicker">Also on the Tech Desk</div>
+          <p class="para" style="margin-top:6px;font-weight:600">2-Step Authentication is now on for every corporate email account.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="pull reveal"><q>One team, one story.</q><cite>The Winways Monthly · November 2026</cite></div>
+
+    <div class="facts reveal" aria-label="Quick facts">
+      <div><b data-count="16">0</b><span>Tech updates shipped</span></div>
+      <div><b data-count="8">0</b><span>Catalyst enhancements</span></div>
+      <div><b data-count="7">0</b><span>Awards presented</span></div>
+      <div><b data-count="4">0</b><span>Celebrations</span></div>
+      <div><b data-count="6">0</b><span>Marketing highlights</span></div>
+    </div>
+  </article>
+
+  <!-- P.2 AWARDS -->
+  <article class="sheet" id="p2" data-name="Awards" data-bg="#2A1A24">
+    <div class="folio"><span><b>P.2</b> · Awards</span><span>The November Edition</span></div>
+    <div class="shead reveal"><span class="kicker">Gala Night · 7 awards</span><h2>Seven Winners <em>&amp; a Shark.</em></h2><div class="rule"></div></div>
+    <div class="aw-grid">
+      <div class="spot reveal">
+        <div class="k kicker">Award Spotlight</div>
+        <img src="assets/akhil-sharma.png" alt="Akhil Sharma holding a trophy">
+        <div class="t"><h4>Sales Shark 2026</h4><p>Akhil Sharma</p></div>
+      </div>
+      <div class="winners">
+        <div class="win reveal"><div class="ph"><img src="assets/rajesh-devadiga.jpg" alt="Rajesh Devadiga"></div><div class="kicker">Hall of Fame</div><h4>Rajesh Devadiga</h4></div>
+        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/hemkarn-patil.jpg" alt="Hemkarn Patil"></div><div class="kicker">Pillar Award</div><h4>Hemkarn Patil</h4></div>
+        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/aswathy-pushpan.jpg" alt="Aswathy Pushpan"></div><div class="kicker">Customer Hero</div><h4>Aswathy Pushpan</h4></div>
+        <div class="win reveal" style="--d:.18s"><div class="team"><small>THE</small><strong>Warehouse<br>Team</strong></div><div class="kicker">Dream Team Award</div><h4>Warehouse Team</h4></div>
+        <div class="win reveal"><div class="ph"><img src="assets/rajesh-agarwal.jpg" alt="Rajesh Agarwal"></div><div class="kicker">Summit Award</div><h4>Rajesh Agarwal</h4></div>
+        <div class="win reveal" style="--d:.06s"><div class="ph"><img src="assets/sarthi-jawale.jpg" alt="Sarthi Jawale"></div><div class="kicker">Summit Award</div><h4>Sarthi Jawale</h4></div>
+        <div class="win reveal" style="--d:.12s"><div class="ph"><img src="assets/gopal-kawhale.jpg" alt="Gopal Kawhale"></div><div class="kicker">Summit Award</div><h4>Gopal Kawhale</h4></div>
+        <div class="win reveal" style="--d:.18s"><div class="ph"><img src="assets/gala-night.jpg" alt="Award winners on stage at the Gala Night"></div><div class="kicker">From the Gala Night</div><h4>Winners on stage</h4></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P.3 TECH -->
+  <article class="sheet" id="p3" data-name="Tech Desk" data-bg="#122634">
+    <div class="folio"><span><b>P.3</b> · Tech Desk</span><span>16 updates</span></div>
+    <div class="shead reveal"><span class="kicker">The Stack Report</span><h2>Catalyst <em>Grows Up.</em></h2><div class="rule"></div></div>
+    <div class="tech">
+      <div class="tech-side reveal">
+        <img src="assets/catalyst-logo.png" alt="Catalyst by Winways">
+        <h3>Catalyst by Winways Gets Eight Enhancements</h3>
+        <p class="deck" style="font-size:17px">Smarter visit reports, faster pricing, quicker follow-ups and safer billing across sales and accounts.</p>
+        <div class="box dark" style="margin-top:20px">
+          <div class="kicker">On your phone</div>
+          <p class="para" style="margin-top:8px"><strong style="color:inherit">Visit Report AI Summary.</strong> AI-powered takeaways on the go.</p>
+          <p class="para" style="margin-top:8px"><strong style="color:inherit">AM Dashboard.</strong> Account Manager performance and priorities from mobile.</p>
+        </div>
+      </div>
+      <ol class="list">
+        <li class="reveal"><span class="n">01</span><div><h4>Company-Wise Visit Reports</h4><p>Visit reports are now grouped directly under each customer’s profile, giving sales managers a clear, contextual summary of all ongoing customer interactions.</p></div></li>
+        <li class="reveal"><span class="n">02</span><div><h4>Freight per KG Calculator</h4><p>A built-in freight calculator in the quotation module for faster, more accurate pricing.</p></div></li>
+        <li class="reveal"><span class="n">03</span><div><h4>Bulk Product Pricing Upload</h4><p>File upload support to update product pricing in bulk, reducing manual data entry.</p></div></li>
+        <li class="reveal"><span class="n">04</span><div><h4>Sales Gap Volume Actions</h4><p>Direct Email and WhatsApp action buttons on the Sales Gap Volume calendar-year listing for quicker customer follow-ups.</p></div></li>
+        <li class="reveal"><span class="n">05</span><div><h4>Buyer’s PO Attachments</h4><p>View attached PO files right from the Buyer’s PO listing page.</p></div></li>
+        <li class="reveal"><span class="n">06</span><div><h4>Upgraded Sales Registration UI</h4><p>A modernized interface with automated validations for credit limits and E-Way bills to prevent billing errors.</p></div></li>
+        <li class="reveal"><span class="n">07</span><div><h4>SEZ &amp; Concessional Sales Flows</h4><p>Dedicated, compliant registration workflows for Special Economic Zone (SEZ) and concessional sales.</p></div></li>
+        <li class="reveal"><span class="n">08</span><div><h4>PDC Tracking for Accounts</h4><p>A separate page to track Post-Dated Cheques (PDCs) due for deposit today.</p></div></li>
+      </ol>
+    </div>
+    <div class="secure reveal"><span class="kicker" style="white-space:nowrap">Tech &amp; Email Security</span><p>2-Step Authentication (2FA) now protects every corporate email account against unauthorized access.</p></div>
+  </article>
+
+  <!-- P.4 PEOPLE -->
+  <article class="sheet" id="p4" data-name="People" data-bg="#1E2A22">
+    <div class="folio"><span><b>P.4</b> · People</span><span>4 updates · 4 celebrations</span></div>
+    <div class="shead reveal"><span class="kicker">Team Outing · Igatpuri</span><h2>A High <em>in Igatpuri.</em></h2><div class="rule"></div></div>
+    <div class="ph people-hero reveal"><img src="assets/team-outing.jpg" alt="The Winways team at the Igatpuri offsite"></div>
+    <p class="cap">The Winways team at the Igatpuri offsite — an overnight stay filled with fun activities, music, rewards, laughter and memorable moments.</p>
+    <div class="celebs">
+      <div class="celeb reveal"><div class="ph"><img src="assets/rohan-pal.jpg" alt="Rohan Pal"></div><div><small>Birthday</small><h5>Rohan Pal</h5><span>07 Nov · Saturday</span></div></div>
+      <div class="celeb reveal" style="--d:.06s"><div class="ph"><img src="assets/sairaj-shinde.jpg" alt="Sairaj Shinde"></div><div><small>Birthday</small><h5>Sairaj Shinde</h5><span>20 Nov · Friday</span></div></div>
+      <div class="celeb reveal" style="--d:.12s"><div class="ph"><img src="assets/kishore-bhalerao.jpg" alt="Kishore Bhalerao"></div><div><small>Birthday</small><h5>Kishore Bhalerao</h5><span>28 Nov · Saturday</span></div></div>
+      <div class="celeb reveal" style="--d:.18s"><div class="ph"><img src="assets/vishal-upadhyay.jpg" alt="Vishal Upadhyay"></div><div><small>1st Work Anniversary</small><h5>Vishal Upadhyay</h5><span>03 Nov</span></div></div>
+    </div>
+    <div class="hr3">
+      <div class="reveal"><div class="kicker" style="margin-bottom:10px">HR updates</div><p class="para drop">A new Expense Management System has been developed by the Winways Tech Team based on employee requirements, making the expense submission and management process more user-friendly, convenient, and effortless.</p></div>
+      <div class="reveal stack" style="--d:.1s"><p class="para"><strong>PF Contribution Update.</strong> The PF contributions deposited by the company against respective UANs for the previous financial year have successfully reflected in PF accounts.</p><p class="para"><strong>Team Outing – Igatpuri.</strong> November ended on a high note with an exciting overnight team outing — an experience to cherish.</p></div>
+      <div class="reveal" style="--d:.2s"><div class="ph"><img src="assets/diwali-celebration.jpg" alt="Diwali rangoli and diyas"></div><p class="para"><strong>Diwali Celebrations.</strong> We celebrated the festival of lights with great enthusiasm and enjoyed the extended holiday with our near and dear ones.</p></div>
+    </div>
+  </article>
+
+  <!-- P.5 MARKETING -->
+  <article class="sheet" id="p5" data-name="Marketing Desk" data-bg="#2B2316">
+    <div class="folio"><span><b>P.5</b> · Marketing Desk</span><span>6 highlights</span></div>
+    <div class="shead reveal"><span class="kicker">What we did</span><h2>Six Things <em>We Shipped.</em></h2><div class="rule"></div></div>
+    <div class="mk">
+      <article class="story reveal"><div class="ph"><img src="assets/website-desktop.jpg" alt="The rebranded Winways website" style="object-position:left top"></div><div class="kicker">Website</div><h4>Website Rebrand</h4><p>Refreshed website and page content, an updated About Us section, a dedicated Supplier page, a new Careers page with application form and updated product details.</p></article>
+      <article class="story reveal" style="--d:.08s"><div class="ph"><img src="assets/marketing-kit.jpg" alt="Dry Mortars marketing kit"></div><div class="kicker">Sales Enablement</div><h4>Updated Dry Mortars Marketing Kit</h4><p>An updated Dry Mortars product list and new Vertex Technical Data Sheets (TDS) for better customer presentations.</p></article>
+      <article class="story reveal" style="--d:.16s"><div class="ph"><img src="assets/diwali-gifts.jpg" alt="Diwali gift hampers"></div><div class="kicker">Gifting</div><h4>Diwali Gifts That Make an Impact</h4><p>Corporate gifting to strengthen business relationships, and employee gifting to celebrate the people who make Winways special.</p></article>
+      <article class="story reveal"><div class="ph"><img src="assets/diary-pen.jpg" alt="Winways branded diary and pen" style="object-position:center 62%"></div><div class="kicker">Merchandise</div><h4>New Branded Diaries &amp; Pens</h4><p>New Winways-branded diaries and pens, strengthening brand identity across everyday interactions.</p></article>
+      <article class="story reveal" style="--d:.08s"><div class="logos"><img src="assets/catalyst-logo.png" alt="Catalyst by Winways"><img src="assets/pocket-logo.png" alt="Pocket by Winways"></div><div class="kicker">Digital Properties</div><h4>Catalyst &amp; Pocket</h4><p>Rebranded Catalyst by Winways – our new ERP platform – and Pocket by Winways, a streamlined expense management platform.</p></article>
+      <article class="story reveal" style="--d:.16s"><div class="ph"><img src="assets/diwali-greetings.jpg" alt="Diwali greeting card and sweets"></div><div class="kicker">Festive</div><h4>Diwali Greetings</h4><p>Festive greetings shared with customers and suppliers — branded communication that strengthens relationships and brand recall.</p></article>
+    </div>
+  </article>
+
+  <!-- P.6 CALENDAR -->
+  <article class="sheet" id="p6" data-name="Calendar" data-bg="#141B2E">
+    <div class="folio"><span><b>P.6</b> · Calendar</span><span>December 2026</span></div>
+    <div class="shead reveal"><span class="kicker">Mark your diary</span><h2>Secret Santa <em>&amp; More.</em></h2><div class="rule"></div></div>
+    <div class="cal">
+      <div class="ph reveal"><img src="assets/christmas.jpg" alt="Secret Santa gifts by a Christmas tree"></div>
+      <div class="event reveal" style="--d:.1s"><span class="kicker">Dec</span><span class="d">24</span><h4>Christmas Celebration – Secret Santa</h4><small>THURSDAY · 2026</small></div>
+      <div class="event reveal" style="--d:.2s"><span class="kicker">Dec</span><span class="d">25</span><h4>Christmas Holiday</h4><small>FRIDAY · 2026</small></div>
+    </div>
+    <div class="colophon">
+      <img src="assets/winways-logo.png" alt="Winways">
+      <em>One team, one story.</em>
+      <small>Published by Tech · HR · Marketing<br>Internal communication for employees only</small>
+    </div>
+  </article>
+</main>
+
+<a class="totop" id="totop" href="#p1">↑ Front page</a>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+
+  // intro
+  var intro=$('#intro');
+  function enter(){if(intro.classList.contains('gone'))return;intro.classList.add('opening');setTimeout(function(){intro.classList.add('gone');document.body.classList.remove('locked');store('ww-opened','1');onScroll()},reduce?0:700)}
+  if(store('ww-opened')==='1'){intro.classList.add('gone');document.body.classList.remove('locked')}
+  intro.addEventListener('click',enter);addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')enter()});
+
+  // ticker loop
+  var track=$('#track');track.innerHTML+=track.innerHTML;
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.reveal,.shead').forEach(function(el){reduce?el.classList.add('in'):io.observe(el)});
+
+  // count-up
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,end=+el.dataset.count,t0=null;cio.unobserve(el);if(reduce){el.textContent=end;return}
+    (function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1000,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)})(performance.now())})},{threshold:.6});
+  $$('[data-count]').forEach(function(el){cio.observe(el)});
+
+  // 3D flyover: sheets tilt in from below and tip away at the top
+  var sheets=$$('.sheet'),links={},hudP=$('#hud-p'),hudN=$('#hud-n'),prog=$('#progress'),totop=$('#totop'),cur=-1,ticking=false;
+  $$('.top nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  // Layout is measured once (untransformed), never from the tilted sheets themselves,
+  // so the tilt can't feed back into its own measurement and jitter.
+  var lay=[],vh=innerHeight,running=false,last=0;
+  var st=sheets.map(function(){return {i:1,o:0,ti:1,to:0}});   // smoothed + target tIn/tOut per sheet
+  function measure(){vh=innerHeight;var y=scrollY;
+    lay=sheets.map(function(s){var t=s.style.transform;s.style.transform='none';var r=s.getBoundingClientRect();s.style.transform=t;return {top:r.top+y,h:r.height}})}
+  function targets(){
+    var y=scrollY,h=document.documentElement,max=h.scrollHeight-h.clientHeight,active=0;
+    prog.style.transform='scaleX('+(max>0?y/max:0)+')';totop.classList.toggle('show',y>vh);
+    lay.forEach(function(L,k){var top=L.top-y,bot=top+L.h;
+      if(top<=vh*.5)active=k;
+      st[k].ti=clamp((top-vh*.12)/(vh*.88),0,1);      // 1 = just below the fold, 0 = settled
+      st[k].to=clamp((vh*.35-bot)/(vh*.35),0,1);      // tipping away once scrolled past
+    });
+    if(active!==cur){cur=active;var s=sheets[active];
+      sheets.forEach(function(x,k){x.classList.toggle('current',k===active)});
+      document.body.style.setProperty('--bg',s.dataset.bg);
+      $$('.top nav a').forEach(function(a){a.classList.remove('active')});links[s.id]&&links[s.id].classList.add('active');}
+  }
+  function ease(x){return x*x*(3-2*x)}                // smoothstep: soft start and soft landing
+  function paint(snap){
+    var flat=document.body.classList.contains('flat')||reduce,moving=false;
+    var now=performance.now(),dt=Math.min(64,now-(last||now)),k=snap?1:1-Math.pow(1-.11,dt/16.67);last=now;
+    sheets.forEach(function(s,n){var S=st[n];
+      if(flat){if(s.style.transform){s.style.transform='';s.style.opacity='';s.style.transformOrigin=''}return}
+      S.i+=(S.ti-S.i)*k;S.o+=(S.to-S.o)*k;
+      if(Math.abs(S.ti-S.i)<.0005)S.i=S.ti;else moving=true;
+      if(Math.abs(S.to-S.o)<.0005)S.o=S.to;else moving=true;
+      var a=ease(S.i),b=ease(S.o);
+      var rx=a*30-b*12,z=-a*240-b*160,y=a*60,sc=1-b*.04;
+      s.style.transformOrigin=b>a?'50% 100%':'50% 0';
+      s.style.transform='translate3d(0,'+y.toFixed(2)+'px,'+z.toFixed(2)+'px) rotateX('+rx.toFixed(3)+'deg) scale('+sc.toFixed(4)+')';
+      s.style.opacity=(1-a*.3-b*.35).toFixed(3);
+    });
+    return moving;
+  }
+  function loop(){var m=paint(false);if(m)requestAnimationFrame(loop);else{running=false;last=0}}
+  function kick(){if(!running){running=true;last=0;requestAnimationFrame(loop)}}
+  function onScroll(snap){targets();if(snap===true)paint(true);kick()}
+  addEventListener('scroll',function(){targets();kick()},{passive:true});
+  addEventListener('resize',function(){measure();onScroll(true)});
+  addEventListener('load',function(){measure();onScroll(true)});
+  if(window.ResizeObserver)new ResizeObserver(function(){measure();targets();kick()}).observe($('.stage'));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();onScroll(true)});
+  measure();onScroll(true);
+
+  // HUD: 3D / flat
+  if(reduce){document.body.classList.add('flat');onScroll()}
+})();
+</script>
+</body>
+</html>
